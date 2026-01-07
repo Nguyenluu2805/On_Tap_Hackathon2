@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magic Academy - Hackathon Demo</title>
+    <style>
+        /* 1. Cài đặt chung & Reset */
+        
+        * {
+            box-sizing: border-box;
+            /* Quan trọng để tính toán width chính xác */
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #1a0b2e;
+            /* Nền tím đậm */
+            color: #e0d4fc;
+            /* Chữ tím nhạt/trắng */
+            line-height: 1.6;
+            padding-bottom: 50px;
+        }
+        /* 2. Header & Pseudo Elements */
+        
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background-color: #2d1b4e;
+            border-bottom: 3px solid #ffd700;
+            /* Vàng kim */
+            position: relative;
+        }
+        
+        h1 {
+            color: #ffd700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+        /* Pseudo-element trang trí tiêu đề */
+        
+        h1::before {
+            content: "🔮";
+            margin-right: 10px;
+        }
+        
+        h1::after {
+            content: "🔮";
+            margin-left: 10px;
+        }
+        
+        .subtitle {
+            font-style: italic;
+            opacity: 0.8;
+            /* Yêu cầu Opacity */
+        }
+        /* 3. Layout Cards (Không dùng Flex/Grid) */
+        
+        .container {
+            width: 1200px;
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 20px;
+            text-align: center;
+            /* Căn giữa các thẻ inline-block */
+        }
+        
+        .section-title {
+            margin: 40px 0 20px;
+            border-left: 5px solid #ffd700;
+            padding-left: 15px;
+            text-align: left;
+            font-size: 24px;
+        }
+        
+        .card {
+            display: inline-block;
+            /* Thay thế Flex item */
+            width: 30%;
+            /* 3 cột */
+            margin: 1.5%;
+            background-color: #2d1b4e;
+            border: 1px solid #4a3b69;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: left;
+            vertical-align: top;
+            position: relative;
+            /* Để chứa icon absolute */
+            transition: all 0.4s ease;
+            /* Yêu cầu Transition */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+        /* Yêu cầu Position Absolute */
+        
+        .card-badge {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background-color: #ffd700;
+            color: #1a0b2e;
+            padding: 5px 10px;
+            border-radius: 50%;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+        }
+        
+        .card h3 {
+            color: #bd93f9;
+            margin-bottom: 10px;
+        }
+        /* Yêu cầu Hover & Transform */
+        
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: #ffd700;
+            box-shadow: 0 10px 20px rgba(255, 215, 0, 0.2);
+        }
+        
+        .card p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        /* 4. Table (Bảng dữ liệu) */
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background-color: #261447;
+            border: 1px solid #444;
+        }
+        
+        th,
+        td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #444;
+        }
+        
+        th {
+            background-color: #382a5c;
+            color: #ffd700;
+        }
+        /* Yêu cầu Table Hover */
+        
+        tbody tr:hover {
+            background-color: #4a3b69;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        /* 5. Form (Biểu mẫu) */
+        
+        .form-box {
+            background-color: rgba(45, 27, 78, 0.9);
+            /* Opacity background */
+            padding: 30px;
+            border-radius: 10px;
+            border: 1px solid #ffd700;
+            width: 60%;
+            margin: 0 auto;
+            /* Căn giữa block */
+            text-align: left;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #4a3b69;
+            background-color: #1a0b2e;
+            color: white;
+            border-radius: 4px;
+            outline: none;
+            transition: 0.3s;
+        }
+        /* Yêu cầu Focus */
+        
+        .form-control:focus {
+            border-color: #ffd700;
+            box-shadow: 0 0 8px rgba(255, 215, 0, 0.5);
+        }
+        
+        textarea.form-control {
+            resize: vertical;
+            height: 100px;
+        }
+        
+        .btn-submit {
+            background-color: #ffd700;
+            color: #1a0b2e;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 16px;
+            transition: transform 0.2s, background-color 0.3s;
+            display: block;
+            margin: 0 auto;
+        }
+        
+        .btn-submit:hover {
+            background-color: #e6c200;
+            transform: scale(1.1);
+        }
+        /* 6. Position Fixed (Ngôi sao trôi nổi) */
+        
+        .floating-star {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            font-size: 30px;
+            background-color: #ffd700;
+            width: 50px;
+            height: 50px;
+            line-height: 50px;
+            text-align: center;
+            border-radius: 50%;
+            box-shadow: 0 0 15px #ffd700;
+            cursor: pointer;
+            z-index: 100;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+        /* Footer */
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            border-top: 1px solid #444;
+            color: #888;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Học Viện Phép Thuật CodeGym</h1>
+        <p class="subtitle">Nơi khởi nguồn của những dòng code ma thuật ✨</p>
+    </header>
+
+    <div class="container">
+
+        <h2 class="section-title">Khoá học Phép thuật</h2>
+
+        <div class="card">
+            <div class="card-badge">HOT</div>
+            <h3>🧪 Giả kim thuật (CSS)</h3>
+            <p>Biến những thẻ HTML khô khan thành giao diện tuyệt đẹp. Học cách pha chế màu sắc và bố cục.</p>
+            <br>
+            <button style="padding: 5px 10px; cursor: pointer;">Xem chi tiết</button>
+        </div>
+        <div class="card">
+            <div class="card-badge">NEW</div>
+            <h3>📜 Thần chú Cổ đại (HTML)</h3>
+            <p>Nắm vững cấu trúc gốc rễ của Web. Xây dựng bộ khung vững chắc cho mọi phép thuật.</p>
+            <br>
+            <button style="padding: 5px 10px; cursor: pointer;">Xem chi tiết</button>
+        </div>
+        <div class="card">
+            <div class="card-badge">PRO</div>
+            <h3>⚔️ Chiến đấu (JS)</h3>
+            <p>Thổi hồn vào trang web với các hành động tương tác mạnh mẽ và logic phức tạp.</p>
+            <br>
+            <button style="padding: 5px 10px; cursor: pointer;">Xem chi tiết</button>
+        </div>
+
+        <h2 class="section-title">Bảng Xếp Hạng Phù Thuỷ</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Hạng</th>
+                    <th>Tên Phù Thuỷ</th>
+                    <th>Cấp độ</th>
+                    <th>Hệ</th>
+                    <th>Điểm Kỹ Năng</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>Merlin The Great</td>
+                    <td>Đại Pháp Sư</td>
+                    <td>Ánh sáng</td>
+                    <td>9999</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Harry Coder</td>
+                    <td>Cao cấp</td>
+                    <td>Sấm sét</td>
+                    <td>8500</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>Doctor Strange Bug</td>
+                    <td>Trung cấp</td>
+                    <td>Thời gian</td>
+                    <td>7200</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2 class="section-title">Đăng Ký Nhập Học</h2>
+        <div class="form-box">
+            <form action="#">
+                <div class="form-group">
+                    <label for="name">Tên Phù thuỷ:</label>
+                    <input type="text" id="name" class="form-control" placeholder="Nhập tên của bạn...">
+                </div>
+
+                <div class="form-group">
+                    <label for="magic">Chọn Hệ phép thuật:</label>
+                    <select id="magic" class="form-control">
+                        <option>🔥 Hệ Lửa (Backend)</option>
+                        <option>💧 Hệ Nước (Frontend)</option>
+                        <option>🌪️ Hệ Gió (DevOps)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Giới tính:</label>
+                    <input type="radio" name="gender"> Nam
+                    <input type="radio" name="gender"> Nữ
+                    <input type="radio" name="gender"> Khác
+                </div>
+
+                <div class="form-group">
+                    <label for="msg">Lời thề nhập học:</label>
+                    <textarea id="msg" class="form-control" placeholder="Tôi xin thề sẽ không code bug..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">Gửi Đơn Đăng Ký 🚀</button>
+            </form>
+        </div>
+
+    </div>
+
+    <div class="floating-star" title="Trợ giúp">💡</div>
+
+    <footer>
+        <p>&copy; 2024 Magic Academy. Design without Flexbox/Grid.</p>
+    </footer>
+
+</body>
+
+</html>
